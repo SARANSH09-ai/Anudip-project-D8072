@@ -114,6 +114,13 @@ body {
   padding: clamp(1.3rem, 3vw, 2.2rem);
   margin-bottom: 1.35rem;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.045);
+  transition: border-color .2s, box-shadow .2s;
+}
+@media (hover: hover) {
+  .panel:not(.hero):not(.learning-panel):not(.contact-panel):hover {
+    border-color: #c7d2fe;
+    box-shadow: 0 14px 34px rgba(79, 70, 229, 0.08);
+  }
 }
 
 /* Hero */
@@ -271,6 +278,21 @@ body {
 /* Headings */
 .section-heading { margin-bottom: 1.2rem; }
 .section-heading .eyebrow, .contact-panel .eyebrow, .learning-panel .eyebrow { margin-bottom: .35rem; }
+.section-heading h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: .55rem;
+}
+.section-heading h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 54px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--main), var(--accent-cyan), transparent);
+}
 #skills .section-heading .eyebrow { color: var(--accent-teal-dark); }
 #projects .section-heading .eyebrow { color: var(--accent-coral-dark); }
 #education .section-heading .eyebrow { color: var(--accent-amber-dark); }
@@ -338,7 +360,7 @@ body {
 
 /* Projects */
 .project-card {
-  background: #fff;
+  background: linear-gradient(145deg, #fff 72%, #f5f7ff 100%);
   border: 1px solid var(--line);
   border-top: 4px solid var(--main);
   border-radius: 15px;
@@ -384,12 +406,14 @@ body {
 
 /* Project 2 — Teal */
 #projects .col-lg-4:nth-child(2) .project-card { border-top-color: var(--accent-teal); }
+#projects .col-lg-4:nth-child(2) .project-card { background: linear-gradient(145deg, #fff 72%, #f0fdfa 100%); }
 #projects .col-lg-4:nth-child(2) .project-top { color: var(--accent-teal-dark); }
 #projects .col-lg-4:nth-child(2) .project-symbol { background: #ccfbf1; color: var(--accent-teal-dark); }
 #projects .col-lg-4:nth-child(2) .project-tags { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
 
 /* Project 3 — Coral */
 #projects .col-lg-4:nth-child(3) .project-card { border-top-color: var(--accent-coral); }
+#projects .col-lg-4:nth-child(3) .project-card { background: linear-gradient(145deg, #fff 72%, #fff1f2 100%); }
 #projects .col-lg-4:nth-child(3) .project-top { color: var(--accent-coral-dark); }
 #projects .col-lg-4:nth-child(3) .project-symbol { background: #ffe4e6; color: var(--accent-coral-dark); }
 #projects .col-lg-4:nth-child(3) .project-tags { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
